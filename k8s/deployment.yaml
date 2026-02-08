@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+name: flask-app-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: flask-app
+  template:
+    metadata:
+      labels:
+        app: flask-app
+    spec:
+      containers:
+      - name: flask-app
+    image: yourusername/flask-app:v1
+    ports:
+    - containerPort: 5000
+    volumeMounts:
+    - mountPath: /data/uploads
+      name: storage
+  volumes:
+  - name: storage
+    persistentVolumeClaim:
+      claimName: flask-pvc
